@@ -1,0 +1,139 @@
+/* Option 4 preloader — all selectors isolated from the website. */
+html.kl-preloader-lock { overflow: hidden; scrollbar-gutter: stable; }
+#kl-preloader {
+  --kl-teal: #073536;
+  --kl-ivory: #f7f2e9;
+  --kl-sage: #dce1d2;
+  --kl-gold: #c8ad78;
+  --kl-hole: 0px;
+  --kl-edge: clamp(32px, 5.5vw, 78px);
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--kl-teal);
+  color: var(--kl-ivory);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.4;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+#kl-preloader *, #kl-preloader *::before { box-sizing: border-box; }
+#kl-preloader.kl-preloader-revealing { background: transparent; }
+#kl-preloader.kl-preloader-revealing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--kl-teal);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 0 var(--kl-hole), #000 calc(var(--kl-hole) + 1px));
+  mask-image: radial-gradient(circle at 50% 50%, transparent 0 var(--kl-hole), #000 calc(var(--kl-hole) + 1px));
+  z-index: -1;
+}
+#kl-preloader .kl-preloader-frame {
+  position: absolute;
+  inset: clamp(20px, 4vw, 56px);
+  border: 1px solid #dce1d21f;
+  pointer-events: none;
+}
+#kl-preloader .kl-preloader-top {
+  position: absolute;
+  inset: var(--kl-edge) var(--kl-edge) auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--kl-sage);
+  font-size: 10px;
+  letter-spacing: .21em;
+  text-transform: uppercase;
+}
+#kl-preloader .kl-preloader-top span:last-child { color: var(--kl-gold); text-align: right; }
+#kl-preloader .kl-preloader-skip {
+  position: absolute;
+  right: var(--kl-edge);
+  top: calc(var(--kl-edge) + 30px);
+  z-index: 2;
+  border: 0;
+  padding: 8px 0;
+  background: none;
+  color: var(--kl-sage);
+  font: 400 11px/1.4 Arial, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+#kl-preloader .kl-preloader-skip:focus-visible { outline: 2px solid var(--kl-gold); outline-offset: 4px; }
+#kl-preloader.kl-preloader-revealing .kl-preloader-skip { visibility: hidden; }
+#kl-preloader .kl-preloader-stage {
+  position: relative;
+  width: min(68vw, 58svh, 480px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+#kl-preloader .kl-preloader-stage svg { width: 100%; height: 100%; display: block; overflow: visible; }
+#kl-preloader .kl-preloader-logo {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 43%; max-height: 34%; height: auto;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+#kl-preloader .kl-preloader-footer {
+  position: absolute;
+  inset: auto var(--kl-edge) var(--kl-edge);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px;
+}
+#kl-preloader .kl-preloader-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--kl-ivory);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+#kl-preloader .kl-preloader-label::before {
+  content: "";
+  width: clamp(20px, 4vw, 60px);
+  height: 1px;
+  background: var(--kl-gold);
+  flex: none;
+}
+#kl-preloader .kl-preloader-track { height: 1px; width: 100%; background: #dce1d22e; margin-top: 16px; }
+#kl-preloader .kl-preloader-fill { height: 100%; width: 0; background: var(--kl-gold); transition: width .35s ease; }
+#kl-preloader .kl-preloader-counter {
+  color: var(--kl-gold);
+  font: italic 400 clamp(40px, 6vw, 78px)/.9 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+}
+@media (max-width: 960px) {
+  #kl-preloader .kl-preloader-stage { width: min(88vw, 54svh, 410px); }
+  #kl-preloader .kl-preloader-label { font-size: 10px; letter-spacing: .11em; }
+}
+@media (max-width: 420px) {
+  #kl-preloader .kl-preloader-top { font-size: 8px; letter-spacing: .12em; }
+  #kl-preloader .kl-preloader-label { gap: 7px; font-size: 9px; }
+  #kl-preloader .kl-preloader-label::before { width: 15px; }
+  #kl-preloader .kl-preloader-footer { gap: 8px; }
+  #kl-preloader .kl-preloader-counter { font-size: 43px; }
+}
+@media (max-height: 460px) {
+  #kl-preloader { --kl-edge: 18px; }
+  #kl-preloader .kl-preloader-frame { inset: 10px; }
+  #kl-preloader .kl-preloader-stage { width: min(50vw, 56svh, 300px); }
+  #kl-preloader .kl-preloader-counter { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kl-preloader .kl-preloader-fill { transition: none; }
+}

@@ -18,6 +18,23 @@ const treatments = [
     alt: "Illustrative hair restoration portrait",
     href: "https://kolorsluxe.com/hair-care",
   },
+
+  {
+    id: "weight-management",
+    icon: "body",
+    title: "Non-Invasive Weight Loss",
+    description: "Personalised non-surgical weight loss programmes based on individual assessment and clinical suitability.",
+    points: [
+      "Individual weight management assessment",
+      "Nutrition and lifestyle guidance",
+      "Body contouring consultations",
+    ],
+    precaution: "Body contouring is not a substitute for weight loss or obesity treatment. Discuss health history, suitability and procedure-specific risks before treatment.",
+    image: "/assets/bf3834fb75a8.webp",
+    alt: "Illustrative body contouring portrait",
+    href: "https://kolorsluxe.com/body-glow",
+  },
+  
   {
     id: "skin-treatments",
     icon: "skin",
@@ -34,21 +51,7 @@ const treatments = [
     alt: "Illustrative skin rejuvenation portrait",
     href: "https://kolorsluxe.com/glow-hub",
   },
-  {
-    id: "weight-management",
-    icon: "body",
-    title: "Non-Invasive Weight Loss",
-    description: "Personalised non-surgical weight loss programmes based on individual assessment and clinical suitability.",
-    points: [
-      "Individual weight management assessment",
-      "Nutrition and lifestyle guidance",
-      "Body contouring consultations",
-    ],
-    precaution: "Body contouring is not a substitute for weight loss or obesity treatment. Discuss health history, suitability and procedure-specific risks before treatment.",
-    image: "/assets/bf3834fb75a8.webp",
-    alt: "Illustrative body contouring portrait",
-    href: "https://kolorsluxe.com/body-glow",
-  },
+  
 ];
 
 export default function Treatments() {
