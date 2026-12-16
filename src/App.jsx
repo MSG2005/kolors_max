@@ -1,0 +1,3 @@
+import React from 'react';
+import Navbar from './components/Navbar';import Hero from './components/Hero';import WhyChoose from './components/WhyChoose';import Treatments from './components/Treatments';import Packages from './components/Packages';import Journey from './components/Journey';import Stories from './components/Stories';import FAQ from './components/FAQ';import Footer from './components/Footer';import WhatsApp from './components/WhatsApp';
+export default function App(){return <><a className="skip-link" href="#home">Skip to content</a><Navbar/><main><Hero/><WhyChoose/><Treatments/><Packages/><Journey/><Stories/><FAQ/></main><Footer/><WhatsApp/></>}
