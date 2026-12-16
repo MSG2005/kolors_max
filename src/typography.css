@@ -1,0 +1,284 @@
+/* KOLORS LUXE — FINAL RESPONSIVE TYPOGRAPHY SYSTEM
+   Loaded after styles.css and all component CSS.
+   Change these tokens to tune the whole site without changing its layout. */
+:root {
+  --kl-display-font: Georgia, 'Times New Roman', serif;
+  --kl-text-font: Arial, Helvetica, sans-serif;
+  --kl-h1: clamp(2rem, 3.35vw, 3.5rem);
+  --kl-h2: clamp(1.75rem, calc(1.375rem + 1.4vw), 3rem);
+  --kl-h3: clamp(1.375rem, 1.85vw, 1.875rem);
+  --kl-body: 1rem;
+  --kl-body-small: .9375rem;
+  --kl-label: .75rem;
+  --kl-button: .9375rem;
+  --kl-nav: .9375rem;
+  --kl-faq-title: clamp(1.625rem, calc(1.375rem + 1.15vw), 2.75rem);
+  --kl-faq-question: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  --kl-faq-answer: .9375rem;
+  --kl-caption: .8125rem;
+  font-family: var(--kl-text-font);
+}
+
+body { font-size: var(--kl-body); line-height: 1.65; }
+h1, h2, h3 {
+  font-family: var(--kl-display-font);
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+h1 { font-size: var(--kl-h1); line-height: 1.13; }
+h2 { font-size: var(--kl-h2); line-height: 1.17; }
+h3 { font-size: var(--kl-h3); line-height: 1.25; }
+button, input, select { font-family: var(--kl-text-font); }
+
+/* Header — match the text-only navigation, without changing menu behaviour. */
+.nav.luxe-navigation .luxe-nav-links .luxe-nav-link {
+  font-family: var(--kl-text-font);
+  font-size: var(--kl-nav);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.nav.luxe-navigation .nav-inner > .nav-book,
+.nav.luxe-navigation .luxe-nav-links .mobile-book {
+  font-family: var(--kl-text-font);
+  font-size: var(--kl-button);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Shared editorial headings and section introductions. */
+#home.hero .hero-copy .eyebrow,
+#treatments.dg-luxe .dg-eyebrow,
+#why .kw-eyebrow,
+#journey.luxe-journey .jd-heading small,
+#stories.luxe-patient-stories .lps-eyebrow,
+#faq.luxe-faq .lf-eyebrow,
+#contact .consultation-centered .eyebrow {
+  font-family: var(--kl-text-font);
+  font-size: var(--kl-label);
+  font-weight: 600;
+  letter-spacing: .14em;
+  line-height: 1.5;
+}
+#treatments.dg-luxe .dg-head h2,
+#why .kw-header h2,
+#journey.luxe-journey .jd-heading h2,
+#stories.luxe-patient-stories h2,
+#contact .consultation-centered h2 {
+  font-family: var(--kl-display-font);
+  font-size: var(--kl-h2);
+  font-weight: 400;
+  line-height: 1.17;
+  letter-spacing: -.025em;
+}
+#treatments.dg-luxe .dg-intro,
+#why .kw-intro,
+#journey.luxe-journey .jd-heading p,
+#stories.luxe-patient-stories .lps-heading p,
+#faq.luxe-faq .lf-header p,
+#contact .consultation-centered .consult-description {
+  font-family: var(--kl-text-font);
+  font-size: var(--kl-body);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* Hero: preserve the existing three-line composition and image/spacing. */
+#home.hero .hero-copy h1 {
+  font-family: var(--kl-display-font);
+  font-size: var(--kl-h1);
+  line-height: 1.13;
+  letter-spacing: -.035em;
+}
+#home.hero .hero-copy p {
+  font-family: var(--kl-text-font);
+  font-size: var(--kl-body);
+  line-height: 1.7;
+}
+#home.hero .hero-actions .button {
+  font-size: var(--kl-button);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Treatment gallery — readable full text, with a compact pinned variant. */
+#treatments.dg-luxe h3 {
+  font-family: var(--kl-display-font);
+  font-size: var(--kl-h3);
+  line-height: 1.23;
+  letter-spacing: -.025em;
+}
+#treatments.dg-luxe .dg-static-copy > p,
+#treatments.dg-luxe .dg-treatment-points {
+  font-size: var(--kl-body-small);
+  line-height: 1.6;
+}
+#treatments.dg-luxe .dg-static-copy > p.dg-precaution {
+  font-size: .875rem;
+  line-height: 1.6;
+}
+#treatments.dg-luxe .dg-copy > p,
+#treatments.dg-luxe .dg-copy .dg-treatment-points {
+  font-size: .875rem;
+  line-height: 1.5;
+}
+#treatments.dg-luxe .dg-copy > p.dg-precaution {
+  font-size: var(--kl-caption);
+  line-height: 1.5;
+}
+#treatments.dg-luxe .dg-step,
+#treatments.dg-luxe .dg-image > span { font-size: var(--kl-label); }
+#treatments.dg-luxe .dg-outline,
+#treatments.dg-luxe .dg-primary { font-size: var(--kl-button); }
+#treatments.dg-luxe .dg-hint p,
+#treatments.dg-luxe .dg-skip { font-size: var(--kl-caption); }
+/* Rolling counter keeps its existing fixed line height for GSAP alignment. */
+
+/* Five-value carousel — equal cards remain intact. */
+#why .kw-copy h3 {
+  font-family: var(--kl-display-font);
+  font-size: clamp(1.375rem, 1.7vw, 1.6875rem);
+  line-height: 1.24;
+  letter-spacing: -.02em;
+}
+#why .kw-copy p { font-size: var(--kl-body-small); line-height: 1.65; }
+#why .kw-meta span:last-child { font-size: .6875rem; letter-spacing: .1em; }
+#why .kw-cta { font-size: var(--kl-button); }
+
+/* Journey dial — keep numeric tick sizing and movement as originally defined. */
+#journey.luxe-journey .jd-copy h3 {
+  font-family: var(--kl-display-font);
+  font-size: var(--kl-h3);
+  line-height: 1.25;
+}
+#journey.luxe-journey .jd-copy p { font-size: var(--kl-body-small); line-height: 1.6; }
+#journey.luxe-journey .jd-note { font-size: var(--kl-caption); line-height: 1.5; }
+#journey.luxe-journey .jd-counter { font-size: .875rem; }
+#stories.luxe-patient-stories .lps-watch { font-size: .875rem; line-height: 1.4; }
+
+/* FAQ — the main refinement. Use a quiet, legible sans-serif accordion. */
+#faq.luxe-faq .lf-header h2 {
+  font-family: var(--kl-display-font);
+  font-size: var(--kl-faq-title);
+  line-height: 1.17;
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+#faq.luxe-faq .lf-tabs button {
+  font-family: var(--kl-text-font);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+#faq.luxe-faq .lf-item h3 { margin: 0; font: inherit; letter-spacing: normal; }
+#faq.luxe-faq .lf-question {
+  font-family: var(--kl-text-font);
+  font-size: var(--kl-faq-question);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--ink);
+  padding: 16px 0;
+  min-height: 48px;
+}
+#faq.luxe-faq .lf-question > span { min-width: 0; overflow-wrap: anywhere; }
+#faq.luxe-faq .lf-question::after { font-size: 1.25rem; line-height: 1; }
+#faq.luxe-faq .lf-answer {
+  font-family: var(--kl-text-font);
+  font-size: var(--kl-faq-answer);
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0;
+  padding-bottom: 18px;
+}
+#faq.luxe-faq .lf-answer p,
+#faq.luxe-faq .lf-answer li,
+#faq.luxe-faq .lf-answer td,
+#faq.luxe-faq .lf-answer th { font-size: inherit; line-height: inherit; }
+#faq.luxe-faq .lf-answer h2,
+#faq.luxe-faq .lf-answer h3,
+#faq.luxe-faq .lf-answer h4 {
+  font-family: var(--kl-text-font);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+#faq.luxe-faq .lf-help h3 {
+  font-family: var(--kl-display-font);
+  font-size: clamp(1.375rem, 1.7vw, 1.625rem);
+  line-height: 1.25;
+}
+#faq.luxe-faq .lf-help p { font-size: var(--kl-body-small); line-height: 1.65; }
+#faq.luxe-faq .lf-more,
+#faq.luxe-faq .lf-contact { font-size: var(--kl-button); font-weight: 500; line-height: 1.45; }
+
+/* Consultation and footer. Preserve four-column layout and social marks. */
+#contact .consultation-centered .consult-book,
+#contact .consultation-centered .le-contacts a { font-size: var(--kl-button); line-height: 1.45; }
+#contact .luxe-footer-refined .le-column h3,
+#contact .luxe-footer-refined .le-stay h4 {
+  font-family: var(--kl-text-font);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .005em;
+}
+#contact .luxe-footer-refined .le-brand p,
+#contact .luxe-footer-refined .le-column p,
+#contact .luxe-footer-refined .le-column > a { font-size: .875rem; line-height: 1.65; }
+#contact .luxe-footer-refined .le-social-heading,
+#contact .luxe-footer-refined .le-stay .le-outline { font-size: .875rem; }
+#contact .luxe-footer-refined .le-legal { font-size: .8125rem; line-height: 1.6; }
+
+/* Compact desktop: avoid collisions in the fixed header. */
+@media (min-width: 1201px) and (max-width: 1350px) {
+  :root { --kl-nav: .875rem; }
+  .nav.luxe-navigation .nav-inner > .nav-book { font-size: .875rem; }
+}
+@media (min-width: 1600px) { :root { --kl-nav: 1rem; } }
+@media (min-width: 801px) and (max-width: 1100px) {
+  #home.hero .hero-copy h1 { font-size: clamp(1.8125rem, 3.4vw, 2.375rem); }
+}
+@media (max-width: 800px) {
+  :root {
+    --kl-h1: clamp(1.8125rem, 5.1vw, 2.5rem);
+    --kl-h3: clamp(1.375rem, 3.5vw, 1.625rem);
+    --kl-body: .9375rem;
+    --kl-body-small: .9375rem;
+    --kl-faq-question: 1.0625rem;
+  }
+}
+@media (max-width: 480px) {
+  :root {
+    --kl-h1: clamp(1.5625rem, 6.8vw, 2rem);
+    --kl-h3: 1.375rem;
+    --kl-label: .6875rem;
+    --kl-button: .875rem;
+    --kl-faq-question: 1rem;
+    --kl-nav: .9375rem;
+  }
+  #home.hero .hero-actions .button { font-size: .8125rem; }
+  #faq.luxe-faq .lf-tabs button { font-size: .8125rem; }
+  #faq.luxe-faq .lf-question { padding-block: 14px; }
+  #contact .luxe-footer-refined .le-legal { font-size: .75rem; }
+}
+
+/* Respect the existing animation fit checks on short screens. The component
+   still falls back to normal-flow content if it cannot fit safely. */
+@media (min-width: 961px) and (max-height: 800px) {
+  #treatments.dg-luxe.dg-enabled .dg-head h2 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
+  #treatments.dg-luxe.dg-enabled .dg-intro { font-size: .875rem; line-height: 1.5; }
+}
+@media (max-height: 780px) {
+  #journey.luxe-journey .jd-heading h2 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
+  #journey.luxe-journey .jd-heading p { font-size: .875rem; line-height: 1.5; }
+  #journey.luxe-journey .jd-copy h3 { font-size: clamp(1.375rem, 2.3vw, 1.75rem); }
+  #journey.luxe-journey .jd-copy p { font-size: .875rem; line-height: 1.5; }
+}
+#journey.luxe-journey.jd-compact .jd-heading h2 { font-size: clamp(1.4375rem, 3vw, 2.125rem); }
+#journey.luxe-journey.jd-compact .jd-heading p,
+#journey.luxe-journey.jd-compact .jd-copy p { font-size: .875rem; line-height: 1.4; }
+#journey.luxe-journey.jd-compact .jd-copy h3 { font-size: clamp(1.25rem, 2.3vw, 1.5625rem); }
+#journey.luxe-journey.jd-compact .jd-note { font-size: .75rem; line-height: 1.4; }

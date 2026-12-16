@@ -1,8 +1,56 @@
-import React from 'react';
+import React from "react";
+import DiagonalGallery from "./DiagonalGallery";
+
 const treatments = [
-  {"title": "Hair Restoration", "description": "Explore surgical and non-surgical hair restoration options based on your hair loss pattern and clinical suitability.", "points": ["Hair loss assessment", "Hair transplantation consultations", "Hairline assessment", "Non-surgical hair restoration options"], "precaution": "Hair transplantation requires assessment of donor hair and medical suitability. Non-surgical options require separate assessment. Healing, growth and follow-up vary; results develop over time.", "image": "/assets/12e153422833.webp", "alt": "Illustrative hair restoration portrait", "href": "https://kolorsluxe.com/hair-care"},
-  {"title": "Skin Treatments", "description": "Explore skin treatment consultations based on your skin concerns and individual assessment.", "points": ["Acne and scar concerns", "Pigmentation concerns", "Skin ageing and texture", "Skin rejuvenation options"], "precaution": "Skin condition, previous treatments and medications may affect suitability. Discuss possible reactions, recovery and expected outcomes with your clinician.", "image": "/assets/2ec8b9607cc1.webp", "alt": "Illustrative skin rejuvenation portrait", "href": "https://kolorsluxe.com/glow-hub"},
-  {"title": "Weight Management & Body Contouring", "description": "Explore personalised weight management and localised body contouring options.", "points": ["Individual weight management assessment", "Nutrition and lifestyle guidance", "Body contouring consultations"], "precaution": "Body contouring is not a substitute for weight loss or obesity treatment. Discuss health history, suitability and procedure-specific risks before treatment.", "image": "/assets/bf3834fb75a8.webp", "alt": "Illustrative body contouring portrait", "href": "https://kolorsluxe.com/body-glow"},
+  {
+    id: "hair-restoration",
+    icon: "hair",
+    title: "Hair Restoration",
+    description: "Personalised hair restoration options based on your individual needs and clinical suitability.",
+    points: [
+      "Hair loss assessment",
+      "Hair transplantation consultations",
+      "Hairline assessment",
+      "Non-surgical hair restoration options",
+    ],
+    precaution: "Hair transplantation requires assessment of donor hair and medical suitability. Non-surgical options require separate assessment. Healing, growth and follow-up vary; results develop over time.",
+    image: "/assets/12e153422833.webp",
+    alt: "Illustrative hair restoration portrait",
+    href: "https://kolorsluxe.com/hair-care",
+  },
+  {
+    id: "skin-treatments",
+    icon: "skin",
+    title: "Skin Treatments",
+    description: "Personalised skin treatments based on your skin concerns and clinical assessment.",
+    points: [
+      "Acne and scar concerns",
+      "Pigmentation concerns",
+      "Skin ageing and texture",
+      "Skin rejuvenation options",
+    ],
+    precaution: "Skin condition, previous treatments and medications may affect suitability. Discuss possible reactions, recovery and expected outcomes with your clinician.",
+    image: "/assets/2ec8b9607cc1.webp",
+    alt: "Illustrative skin rejuvenation portrait",
+    href: "https://kolorsluxe.com/glow-hub",
+  },
+  {
+    id: "weight-management",
+    icon: "body",
+    title: "Non-Invasive Weight Loss",
+    description: "Personalised non-surgical weight loss programmes based on individual assessment and clinical suitability.",
+    points: [
+      "Individual weight management assessment",
+      "Nutrition and lifestyle guidance",
+      "Body contouring consultations",
+    ],
+    precaution: "Body contouring is not a substitute for weight loss or obesity treatment. Discuss health history, suitability and procedure-specific risks before treatment.",
+    image: "/assets/bf3834fb75a8.webp",
+    alt: "Illustrative body contouring portrait",
+    href: "https://kolorsluxe.com/body-glow",
+  },
 ];
-const ids=['hair-restoration','skin-treatments','weight-management'];
-export default function Treatments(){return <section className="section treatments" id="treatments" aria-labelledby="treatment-heading"><div className="shell"><header className="section-heading"><div><div className="eyebrow">Our treatments</div><h2 id="treatment-heading">Personalised Hair, <em>Skin &amp; Body Care</em></h2></div><p>Explore treatment options based on your individual concerns and clinical suitability. Each treatment has different eligibility requirements, expected outcomes and recovery considerations.</p></header><div className="treatment-grid">{treatments.map((item,i)=><article className="treatment-card" id={ids[i]} key={item.title}><img src={['/assets/hair.png','/assets/skin.png','/assets/body.png'][i]} alt={item.alt} loading="lazy"/><div className="treatment-copy"><div className="eyebrow">0{i+1} / 03</div><h3>{item.title}</h3><p>{item.description}</p><ul>{item.points.map(point=><li key={point}>{point}</li>)}</ul><p className="precaution">{item.precaution}</p><a className="text-link" href={item.href}>Explore treatment ↗</a></div></article>)}</div></div></section>}
+
+export default function Treatments() {
+  return <DiagonalGallery id="treatments" eyebrow="Our treatments" title={<>Care for your goals. <em>Made personal.</em></>} intro="Explore personalised options based on your individual needs and clinical suitability." items={treatments} ctaHref="#contact" ctaLabel="Book a consultation" skipHref="#packages" hint="Scroll to explore treatments" />;
+}

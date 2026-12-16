@@ -1,8 +1,8 @@
-import React, { useRef, useState } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "../motion";
-import "./Journey.css";
+import React, { useRef, useState } from 'react';
+import { gsap, ScrollTrigger, useGSAP } from '../motion';
+import './Journey.css';
 
-// Source content: all six stages, unchanged.
+ // Six consolidated stages, local to this section.
 const journey = [
   [
     "Initial enquiry & video consultation",
@@ -38,270 +38,200 @@ const journeyImages = {
     4: '/assets/journey-09.png',
     5: '/assets/journey-10.png',
 };
+// Support both the original navbar ID and the current Option 4 navbar class.
+const navbarHeight = () => {
+  const nav = document.querySelector('#navbar, header.nav, .luxe-navigation');
+  return nav && ['fixed', 'sticky'].includes(getComputedStyle(nav).position)
+    ? nav.offsetHeight : 0;
+};
 const count = journey.length;
-const pad = (value) => String(value).padStart(2, "0");
-
-function JourneyIcon({ name }) {
-  const paths = {
-    consultation: <g><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></g>,
-    assessment: <g><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 11h6m-6 5h6"/></g>,
-    travel: <path d="M17 21v-8l4-3V7l-8 4V4a1 1 0 0 0-2 0v7L3 7v3l4 3v8l5-3 5 3Z"/>,
-    clinic: <g><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v8m-4-4h8M9 21v-3h6v3"/></g>,
-    treatment: <g><path d="M3 12h5l3-7 3 14 3-7h4"/><circle cx="12" cy="12" r="10"/></g>,
-    followup: <g><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></g>,
-    left: <path d="M19 12H5m7-7-7 7 7 7"/>,
-    right: <path d="M5 12h14m-7-7 7 7-7 7"/>,
-  };
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round"
-      aria-hidden="true" focusable="false">
-      {paths[name]}
-    </svg>
-  );
+const pad = i => String(i + 1).padStart(2, '0');
+const clamp = i => Math.max(0, Math.min(count - 1, i));
+function Arrow({next}) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={next ? 'M5 12h14m-6-6 6 6-6 6' : 'M19 12H5m6-6-6 6 6 6'}/></svg>;
 }
-
-const icons = ["consultation", "assessment", "travel", "clinic", "treatment", "followup"];
-
-// The screenshot layout is retained; GSAP handles scroll progression and reveals.
-const clamp = (i) => Math.max(0, Math.min(count - 1, i));
-
 export default function Journey() {
-  const root = useRef(null);
-  const stage = useRef(null);
-  const content = useRef(null);
-  const imageArea = useRef(null);
-  const controller = useRef(null);
-  const drag = useRef(null);
+  const root = useRef(null), stage = useRef(null), inner = useRef(null), content = useRef(null), ticks = useRef([]), controller = useRef(null);
   const current = useRef(0);
   const [step, setStep] = useState(0);
-
+  const drag = useRef(null), suppressClick = useRef(false);
   useGSAP(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const model = { position: current.current };
+    let tween, trigger, resizeTimer, lastLayout="";
+    let pinned = false;
     const section = root.current;
     const panel = stage.current;
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let trigger = null;
-    let pinned = false;
-    let resizeTimer;
-    let signature = "";
-    let disposed = false;
-
-    const go = (index) => {
-      const next = clamp(index);
-      if (next === current.current) return;
-      current.current = next;
-      setStep(next);
-    };
-
-    // Use the stable small viewport height, not the changing mobile toolbar height.
-    const viewportHeight = () => {
-      const probe = document.createElement("div");
-      probe.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;width:0;height:100svh";
-      document.body.appendChild(probe);
-      const height = Math.round(probe.getBoundingClientRect().height || window.innerHeight);
-      probe.remove();
-      return height;
-    };
-
-    const navbar = () => document.getElementById("navbar") || document.querySelector("header.nav");
-    const navHeight = () => {
-      const nav = navbar();
-      return nav && ["fixed", "sticky"].includes(getComputedStyle(nav).position)
-        ? Math.ceil(nav.getBoundingClientRect().height) : 0;
-    };
-
-    const sync = (self) => go(Math.floor(self.progress * count));
-
-    controller.current = (index) => {
-      const next = clamp(index);
-      // Clicking a step during a pin must also move the scroll position.
-      if (trigger && pinned && trigger.isActive) {
-        const target = trigger.start + (trigger.end - trigger.start) * ((next + 0.5) / count);
-        window.scrollTo({ top: target, behavior: "instant" });
-        ScrollTrigger.update();
-      }
-      go(next);
-    };
-
-    const configure = (force = false) => {
-      if (disposed) return;
-      const height = viewportHeight();
-      const nav = navHeight();
-      const nextSignature = [window.innerWidth, height, nav, media.matches].join(":");
-      if (!force && signature === nextSignature) return;
-      signature = nextSignature;
-      const restoreProgress = pinned && trigger?.isActive ? trigger.progress : null;
-      trigger?.kill(true);
-      trigger = null;
-      pinned = false;
-      section.classList.remove("kj-pinned", "kj-compact", "kj-scroll-linked");
-      if (media.matches) return;
-
-      const available = Math.max(0, height - nav);
-      section.style.setProperty("--kj-available", `${available}px`);
-      section.classList.add("kj-scroll-linked");
-      const fits = () => panel.getBoundingClientRect().height <= available - 2;
-      if (!fits() && window.innerWidth > 800) section.classList.add("kj-compact");
-      pinned = fits();
-      if (!pinned) section.classList.remove("kj-compact");
-      section.classList.toggle("kj-pinned", pinned);
-      section.classList.toggle("kj-scroll-linked", !pinned);
-
-      // Tall panels stay in normal flow; scroll progress still changes stages.
-      // This prevents clipping on phones, short laptops and zoomed layouts.
-      const settings = pinned ? {
-        pin: panel,
-        pinSpacing: true,
-        start: () => `top ${navHeight()}px`,
-        end: () => `+=${Math.max(200, Math.round(viewportHeight() * 0.42)) * count}`,
-        anticipatePin: 1,
-      } : {
-        start: "top 75%",
-        end: "bottom 25%",
-      };
-      trigger = ScrollTrigger.create({
-        trigger: panel,
-        ...settings,
-        invalidateOnRefresh: true,
-        onUpdate: sync,
-        onRefresh: (self) => { if (self.isActive) sync(self); },
+    const draw = () => {
+      ticks.current.forEach((el, i) => {
+        if (!el) return;
+        const delta = i - model.position;
+        const x = .5 + delta * .155;
+        const y = .43 + 1.65 * (x - .5) ** 2;
+        const visible = x >= .035 && x <= .965;
+        gsap.set(el, { left: `${x * 100}%`, top: `${y * 100}%`, opacity: visible ? Math.max(.45, 1 - Math.abs(delta) * .14) : 0, visibility: visible ? 'visible' : 'hidden' });
       });
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
-      if (pinned && restoreProgress !== null) {
-        window.scrollTo({ top: trigger.start + (trigger.end - trigger.start) * restoreProgress, behavior: "instant" });
+    };
+    const go = i => {
+      i = clamp(i);
+      if (i === current.current) return;
+      current.current = i;
+      setStep(i);
+      tween?.kill();
+      if (media.matches) { model.position = i; draw(); }
+      else tween = gsap.to(model, { position: i, duration: .46, ease: 'power2.out', onUpdate: draw });
+    };
+    // Six equal intervals, including a full interval for the final step.
+    const stepFromProgress = progress => clamp(Math.floor(progress * count));
+    const stepDistance = () => Math.max(200, Math.round(window.innerHeight * .42));
+    const sync = self => go(stepFromProgress(self.progress));
+
+    const navigate = i => {
+      i = clamp(i);
+      if (trigger && pinned) {
+        const target = trigger.start + (trigger.end - trigger.start) * ((i + .5) / count);
+        // Move the actual page scroll as well as the dial, so the next
+        // scroll gesture does not jump back to the previous step.
+        window.scrollTo({ top: target, behavior: 'instant' });
         ScrollTrigger.update();
       }
-      if (trigger.isActive) sync(trigger);
+      go(i);
+    };
+    controller.current = navigate;
+    draw();
+
+    const measure = () => {
+      // The small layout viewport is stable while mobile browser chrome moves.
+      // Do not treat a pinch-zoomed visual viewport as a smaller layout.
+      const probe = document.createElement('div');
+      probe.style.cssText='position:fixed;visibility:hidden;pointer-events:none;height:100svh;width:0';
+      document.body.appendChild(probe);
+      const viewport = Math.floor(probe.getBoundingClientRect().height || window.innerHeight);
+      probe.remove();
+      const navHeight = navbarHeight();
+      section.style.setProperty('--jd-vh', `${viewport}px`);
+      section.style.setProperty('--jd-nav-height', `${navHeight}px`);
+      const fits = () => {
+        const style=getComputedStyle(panel);
+        return inner.current.getBoundingClientRect().height+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom) <= viewport-2;
+      };
+      section.classList.remove('jd-compact');
+      if(!fits()&&!media.matches)section.classList.add('jd-compact');
+      return !media.matches&&fits();
     };
 
+    const configure = (force=false) => {
+      const probe=document.createElement('div');
+      probe.style.cssText='position:fixed;visibility:hidden;pointer-events:none;height:100svh;width:0';
+      document.body.appendChild(probe);
+      const stableHeight=Math.round(probe.getBoundingClientRect().height||window.innerHeight);
+      probe.remove();
+      const signature=[window.innerWidth,stableHeight,navbarHeight(),media.matches].join(':');
+      if(!force&&signature===lastLayout)return;
+      lastLayout=signature;
+      const previousProgress=trigger?.isActive?trigger.progress:null;
+      trigger?.kill(true);
+      trigger=null; pinned=false;
+      section.classList.remove('jd-pinned','jd-scroll-linked');
+      pinned=measure();
+      section.classList.toggle('jd-pinned',pinned);
+      if(media.matches){section.classList.remove('jd-compact');return;}
+      // If a complete panel cannot fit, do not clip it or disable motion.
+      // A normal-flow scroll-linked trigger still drives all six stages.
+      section.classList.toggle('jd-scroll-linked',!pinned);
+      if(!pinned)section.classList.remove('jd-compact');
+      const opts = pinned ? {
+        pin:panel,pinSpacing:true,start:'top top',end:()=>'+='+stepDistance()*count,
+        anticipatePin:1
+      } : {
+        start:'top 75%',end:'bottom 25%'
+      };
+      trigger=ScrollTrigger.create({trigger:panel,...opts,refreshPriority:0,
+        invalidateOnRefresh:true,onUpdate:sync,
+        onRefresh:self=>{if(pinned||self.isActive)sync(self);}
+      });
+      ScrollTrigger.sort();ScrollTrigger.refresh();
+      if(pinned&&previousProgress!==null){
+        window.scrollTo({top:trigger.start+(trigger.end-trigger.start)*previousProgress,behavior:'instant'});
+        ScrollTrigger.update();
+      }
+      if(trigger.isActive)sync(trigger);
+    };
     const onResize = () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => configure(), 180);
+      resizeTimer = setTimeout(configure, 200);
     };
     const onVisualResize = () => {
-      if (Math.abs((window.visualViewport?.scale || 1) - 1) < 0.01) onResize();
+      if(Math.abs((window.visualViewport?.scale||1)-1)<.01)onResize();
     };
-    const onMotionChange = () => configure(true);
+    const motionChange = () => {
+      tween?.kill();
+      model.position = current.current;
+      draw();
+      configure(true);
+    };
     configure();
-    window.addEventListener("resize", onResize);
-    window.visualViewport?.addEventListener("resize", onVisualResize);
-    media.addEventListener("change", onMotionChange);
-    const observer = typeof ResizeObserver !== "undefined" && navbar()
-      ? new ResizeObserver(onResize) : null;
-    if (observer) observer.observe(navbar());
-    document.fonts?.ready.then(() => { if (!disposed) configure(true); });
-
+    window.addEventListener('resize', onResize);
+    window.visualViewport?.addEventListener('resize', onVisualResize);
+    media.addEventListener('change', motionChange);
     return () => {
-      disposed = true;
       clearTimeout(resizeTimer);
-      observer?.disconnect();
-      window.removeEventListener("resize", onResize);
-      window.visualViewport?.removeEventListener("resize", onVisualResize);
-      media.removeEventListener("change", onMotionChange);
+      window.removeEventListener('resize', onResize);
+      window.visualViewport?.removeEventListener('resize', onVisualResize);
+      media.removeEventListener('change', motionChange);
       trigger?.kill(true);
-      section.classList.remove("kj-pinned", "kj-compact", "kj-scroll-linked");
-      section.style.removeProperty("--kj-available");
+      tween?.kill();
+      section.classList.remove('jd-pinned','jd-compact','jd-scroll-linked');
+      section.style.removeProperty('--jd-vh');
+      section.style.removeProperty('--jd-nav-height');
       controller.current = null;
     };
   }, { scope: root });
-
   useGSAP(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const activePanel = content.current?.querySelector('[data-active="true"]');
-    const photo = imageArea.current?.querySelector("img");
-    if (activePanel) gsap.fromTo(activePanel, { opacity: 0.55, y: 7 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" });
-    if (photo) gsap.fromTo(photo, { opacity: 0.7, scale: 1.035 }, { opacity: 1, scale: 1, duration: 0.38, ease: "power2.out" });
-  }, { scope: root, dependencies: [step], revertOnUpdate: true });
-
-  const navigate = (index) => {
-    if (controller.current) controller.current(index);
-    else { current.current = clamp(index); setStep(current.current); }
-  };
-
-  const pointerDown = (event) => {
-    if (!event.isPrimary || event.button !== 0) return;
-    drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
-    event.currentTarget.setPointerCapture?.(event.pointerId);
-  };
-  const pointerUp = (event) => {
-    const start = drag.current;
-    drag.current = null;
-    if (!start || start.id !== event.pointerId) return;
-    const dx = event.clientX - start.x;
-    const dy = event.clientY - start.y;
-    if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-      navigate(current.current + (dx < 0 ? 1 : -1));
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.fromTo(content.current, { opacity: .55, y: 7 }, { opacity: 1, y: 0, duration: .32, ease: 'power2.out' });
+      gsap.fromTo(root.current.querySelectorAll('.jd-image img'), { scale: 1.035, opacity: .7 }, { scale: 1, opacity: 1, duration: .38, ease: 'power2.out' });
     }
+  }, { scope: root, dependencies: [step], revertOnUpdate: true });
+  const go = i => controller.current?.(i);
+  const pointerDown = e => {drag.current={x:e.clientX,y:e.clientY};suppressClick.current=false;};
+  const pointerUp = e => {
+    const start=drag.current;drag.current=null;if(!start)return;
+    const dx=e.clientX-start.x,dy=e.clientY-start.y;
+    if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.3){suppressClick.current=true;go(current.current+(dx<0?1:-1));}
   };
-
-    return (
-      <section id="journey" className="kj-journey" ref={root} aria-labelledby="kj-title">
-        <div className="kj-stage" ref={stage}>
-        <div className="kj-shell">
-          <header className="kj-header">
-            <div>
-              <div className="kj-eyebrow">Your journey with Kolors Luxe</div>
-              <h2 id="kj-title">Journey to medical treatment <em>in India.</em></h2>
-            </div>
-            <p>Plan your care from initial enquiry through assessment, treatment and departure review.</p>
-          </header>
-
-          <div className="kj-layout">
-            {/* All six steps are directly selectable. */}
-            <ol className="kj-steps" aria-label="Choose a journey step">
-              {journey.map(([title], index) => (
-                <li key={title}>
-                  <button type="button" className={`kj-step ${index === step ? "is-active" : ""}`}
-                    aria-current={index === step ? "step" : undefined}
-                    aria-controls="kj-detail" onClick={() => navigate(index)}>
-                    <span className="kj-number">{pad(index + 1)}</span>
-                    <span className="kj-step-title">{title}</span>
-                    <span className="kj-step-icon"><JourneyIcon name={icons[index]} /></span>
-                  </button>
-                </li>
-              ))}
-            </ol>
-
-            {/* Selected step: photograph, title, and full source description. */}
-            <div className="kj-detail" id="kj-detail">
-              <div className="kj-image" ref={imageArea}
-                onPointerDown={pointerDown} onPointerUp={pointerUp}
-                onPointerCancel={() => { drag.current = null; }}>
-                <img key={step} src={journeyImages[step]}
-                  alt={`Illustrative ${journey[step][0].toLowerCase()}`}
-                  loading="eager" decoding="async" draggable={false} />
-                <span className="kj-image-label">STEP {pad(step + 1)} / {pad(count)}</span>
-              </div>
-              <div className="kj-detail-content">
-                <div className="kj-description" ref={content} aria-live="polite" aria-atomic="true">
-                  {journey.map(([title, description], index) => (
-                    <div key={title} className="kj-panel" data-active={index === step}
-                      aria-hidden={index !== step}>
-                      <div className="kj-panel-icon"><JourneyIcon name={icons[index]} /></div>
-                      <h3>{title}</h3>
-                      <p>{description}</p>
-                    </div>
-                  ))}
-                </div>
-                <div className="kj-controls">
-                  <div className="kj-progress">
-                    <span className="kj-counter">{pad(step + 1)} <span>/ {pad(count)}</span></span>
-                    <div className="kj-meter" aria-hidden="true">
-                      {journey.map((_, index) => <span key={index} className={index <= step ? "is-filled" : ""} />)}
-                    </div>
-                  </div>
-                  <div className="kj-arrows">
-                    <button type="button" onClick={() => navigate(current.current - 1)} disabled={step === 0} aria-label="Previous journey step"><JourneyIcon name="left" /></button>
-                    <button type="button" onClick={() => navigate(current.current + 1)} disabled={step === count - 1} aria-label="Next journey step"><JourneyIcon name="right" /></button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p className="kj-note"><span className="kj-scroll-hint">Scroll through all six steps or use the arrows · </span>Treatment is subject to individual clinical suitability.</p>
+  const pointerCancel = () => {drag.current=null; suppressClick.current=false;};
+  const image = (i, side) => {
+    if (i < 0 || i >= count) return <div className="jd-image jd-empty" aria-hidden="true" />;
+    const src = journeyImages[i];
+    const picture = <img src={src} alt={`Illustrative ${journey[i][0].toLowerCase()}`} loading="eager" decoding="async" draggable="false"/>;
+    return side ? <button type="button" className="jd-image jd-side" onClick={() => go(i)} aria-label={`View step ${i + 1}: ${journey[i][0]}`}>{picture}<span>{pad(i)}</span></button> : <div className="jd-image jd-main">{picture}</div>;
+  };
+  return (
+    <section id="journey" className="luxe-journey" ref={root} aria-labelledby="jd-title">
+      <div className="jd-stage" ref={stage}>
+      <div className="jd-inner" ref={inner}>
+        <div className="jd-heading">
+          <small>Your journey with Kolors Luxe</small>
+          <h2 id="jd-title">Journey to medical treatment <em>in India.</em></h2>
+          <p>Plan your care from initial enquiry through assessment, treatment and departure review.</p>
         </div>
+        <div className="jd-dial" role="group" aria-label="Choose a journey step" onPointerDown={pointerDown} onPointerCancel={pointerCancel} onPointerUp={pointerUp}>
+          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 84.25 Q500 1.75 1000 84.25" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="2 4" vectorEffect="non-scaling-stroke"/></svg>
+          {journey.map((d,i) => <button type="button" key={i} ref={el => { ticks.current[i] = el; }} className={`jd-tick ${i===step?'jd-active':''}`} aria-label={`Step ${i+1}: ${d[0]}`} aria-current={i===step?'step':undefined} onClick={() => {if(!suppressClick.current)go(i); suppressClick.current=false;}}>{pad(i)}</button>)}
         </div>
-      </section>
-    );
+        <div className="jd-copy" ref={content} aria-live="polite" aria-atomic="true">
+          {journey.map(([title,description],i)=><div key={i} className="jd-step-copy" data-active={i===step} aria-hidden={i!==step}><h3>{title}</h3><p>{description}</p></div>)}
+        </div>
+        <div className="jd-gallery" onPointerDown={pointerDown} onPointerCancel={pointerCancel} onPointerUp={pointerUp} onClickCapture={e=>{if(suppressClick.current){e.preventDefault();e.stopPropagation();suppressClick.current=false;}}}>{image(step-1,true)}{image(step,false)}{image(step+1,true)}</div>
+        <div className="jd-controls">
+          <button type="button" className="jd-arrow" disabled={step===0} onClick={()=>go(current.current-1)} aria-label="Previous journey step"><Arrow/></button>
+          <span className="jd-counter">{pad(step)} <span>/ {String(count).padStart(2,'0')}</span></span>
+          <button type="button" className="jd-arrow" disabled={step===count-1} onClick={()=>go(current.current+1)} aria-label="Next journey step"><Arrow next/></button>
+        </div>
+        <p className="jd-note"><span className="jd-scroll-note">Scroll through all six steps or use the arrows · </span><span className="jd-manual-note">Use the arrows to explore all six steps · </span>Treatment is subject to individual clinical suitability.</p>
+      </div>
+      </div>
+    </section>
+  );
 }

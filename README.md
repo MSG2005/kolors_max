@@ -44,3 +44,9 @@ Deploy the generated `dist/` folder. For Vercel select Vite, `npm run build`, ou
 - Static markup generated from the new component tree contained all eight main content sections. Static Chromium layout snapshots at 390, 768 and 1440 pixels showed no horizontal page overflow.
 - Full Vite build and interactive React runtime verification were blocked by npm registry DNS resolution (`EAI_AGAIN`) in the development environment. The original package manifest and lockfile are included. Run `npm ci`, `npm run build`, and test tabs, video playback, form submission and mobile navigation on your own machine before deployment.
 - `node_modules/` and generated `dist/` are intentionally excluded.
+
+## Final responsive typography
+
+`src/typography.css` is imported last by `src/main.jsx`. It centralises heading, body, label, CTA and FAQ font sizes in `--kl-*` variables. Georgia is retained for display headings; Arial is used for body copy and the smaller FAQ question labels. FAQ answers are 15px at the default root font size; questions are 16–19px depending on viewport. The styles retain the compact variants for GSAP galleries and do not change component logic or content. To customise typography, edit the variables at the top of `src/typography.css` (and its responsive overrides). No font downloads or new npm dependencies are needed.
+
+Validation: CSS parsing and static Chromium layout checks for the navbar, hero, wellness carousel and FAQ at 320, 390, 768, 1024, 1201, 1366 and 1920px passed. React/GSAP runtime and production build have not been verified in this environment because npm dependencies are not cached. Run `npm ci` and `npm run build` locally and check scroll pinning at your target viewport sizes.
