@@ -1,0 +1,263 @@
+/* Kolors Luxe | Five lean wellness cards
+   Scoped to #why; no global styles or GSAP dependencies. */
+#why.kw-carousel {
+  --kw-teal: var(--teal, #073536);
+  --kw-paper: var(--paper, #f7f2e9);
+  --kw-card: var(--cream, #faf7f0);
+  --kw-gold: #987c46;
+  --kw-line: #c6cabe;
+  --kw-gap: 20px;
+  --kw-visible: 3;
+  padding: clamp(44px, 5vw, 76px) 0;
+  background: var(--kw-paper);
+  color: var(--kw-teal);
+}
+#why .kw-shell {
+  width: var(--shell, 92%);
+  max-width: 1440px;
+  margin-inline: auto;
+  min-width: 0;
+}
+#why .kw-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+#why .kw-eyebrow {
+  color: var(--kw-teal);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+#why .kw-header h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(32px, 3.6vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  font-weight: 400;
+  margin: 0;
+}
+#why .kw-intro {
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 660px;
+  margin: 12px 0 0;
+  color: var(--muted, #4a5752);
+}
+#why .kw-controls { display: flex; gap: 9px; flex: 0 0 auto; }
+#why .kw-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--kw-teal);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--kw-teal);
+  cursor: pointer;
+  padding: 0;
+  transition: background .2s ease, color .2s ease;
+}
+#why .kw-controls button:hover:not(:disabled) { background: var(--kw-teal); color: white; }
+#why .kw-controls button:disabled { opacity: .35; cursor: default; }
+#why .kw-controls svg, #why .kw-cta svg { width: 19px; height: 19px; flex-shrink: 0; }
+
+/* A single horizontal row, with native touch scrolling and snap points. */
+#why .kw-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--kw-visible) - 1) * var(--kw-gap)) / var(--kw-visible));
+  align-items: stretch;
+  gap: var(--kw-gap);
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #9eaa9c transparent;
+  padding: 0 0 10px;
+}
+#why .kw-track::-webkit-scrollbar { height: 5px; }
+#why .kw-track::-webkit-scrollbar-thumb { background: #9eaa9c; border-radius: 10px; }
+#why .kw-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  background: var(--kw-card);
+  border: 1px solid var(--kw-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+#why .kw-image {
+  height: clamp(126px, 12vw, 170px);
+  overflow: hidden;
+  background: #dce1d2;
+  flex-shrink: 0;
+}
+#why .kw-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .4s ease;
+}
+@media (hover: hover) {
+  #why .kw-card:hover .kw-image img { transform: scale(1.035); }
+}
+#why .kw-copy { padding: clamp(16px, 1.6vw, 24px); flex: 1; }
+#why .kw-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--kw-gold);
+}
+#why .kw-meta span:first-child { font: italic 24px/1 Georgia, serif; }
+#why .kw-meta span:last-child { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+#why .kw-copy h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(21px, 1.9vw, 29px);
+  line-height: 1.19;
+  font-weight: 400;
+  letter-spacing: -.025em;
+  margin: 0 0 12px;
+  color: var(--kw-teal);
+  overflow-wrap: break-word;
+}
+#why .kw-copy p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted, #4a5752);
+  overflow-wrap: break-word;
+}
+#why .kw-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 18px;
+}
+#why .kw-status { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#why .kw-count { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#why .kw-hint { font-size: 12px; color: var(--muted, #4a5752); }
+#why .kw-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 18px;
+  min-height: 44px;
+  background: var(--kw-teal);
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background .2s ease;
+}
+#why .kw-cta:hover { background: #205556; }
+#why .kw-track:focus-visible, #why button:focus-visible, #why .kw-cta:focus-visible {
+  outline: 2px solid var(--kw-gold);
+  outline-offset: 3px;
+}
+@media (max-width: 1050px) {
+  #why.kw-carousel { --kw-visible: 2; --kw-gap: 16px; }
+  #why .kw-image { height: clamp(140px, 19vw, 184px); }
+  #why .kw-copy h3 { font-size: 25px; }
+}
+@media (max-width: 600px) {
+  #why.kw-carousel { --kw-visible: 1; --kw-gap: 12px; padding-block: 36px; }
+  #why .kw-header { gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  #why .kw-header h2 { font-size: clamp(30px, 7.4vw, 40px); }
+  #why .kw-intro { font-size: 14px; }
+  #why .kw-controls { margin-left: auto; }
+  #why .kw-image { height: clamp(145px, 40vw, 210px); }
+  #why .kw-copy { padding: 18px; }
+  #why .kw-copy h3 { font-size: 24px; }
+  #why .kw-bottom { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #why .kw-track { scroll-behavior: auto; }
+  #why .kw-image img, #why .kw-controls button, #why .kw-cta { transition: none; }
+}
+
+/* =========================================
+   HIDE CAROUSEL SCROLLBAR
+   ========================================= */
+
+#why .kw-track {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 0;
+}
+
+#why .kw-track::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* =========================================
+   CENTER PLAN YOUR VISIT BUTTON
+   ========================================= */
+
+#why .kw-bottom {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 28px;
+  gap: 0;
+}
+
+/* Remove counter and swipe instruction */
+
+#why .kw-status {
+  display: none;
+}
+
+/* Consultation CTA */
+
+#why .kw-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 46px;
+  padding: 12px 26px;
+  margin: 0 auto;
+  font-size: 15px;
+  border-radius: 5px;
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+  #why .kw-bottom {
+    margin-top: 24px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  #why .kw-bottom {
+    margin-top: 22px;
+  }
+
+  #why .kw-cta {
+    min-height: 44px;
+    padding: 12px 22px;
+    font-size: 14px;
+  }
+}

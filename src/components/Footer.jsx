@@ -1,5 +1,7 @@
 
 import React from "react";
+import "./Consultation.css";
+import "./Footer.css";
 
 const phone = "+91 97015 01188";
 const email = "marketing@kolorsluxe.com";
@@ -193,10 +195,28 @@ function SocialIcon({ name }) {
    FOOTER COMPONENT
    ========================================= */
 
-export default function Footer(){
-  function submit(e){e.preventDefault();const f=new FormData(e.currentTarget);const message=['International consultation enquiry',...Array.from(f.entries()).map(([k,v])=>`${k}: ${v}`)].join('\n');window.location.href='https://wa.me/919701501188?text='+encodeURIComponent(message);}
-  return (<div id="contact" className="luxe-end"><section className="consultation" aria-labelledby="le-heading"><div className="shell consult-grid"><div className="consult-copy"><div className="eyebrow">Plan your visit</div><h2 id="le-heading">Discuss Your Treatment <em>Before You Travel</em></h2><p>Explore hair restoration, skin treatments and weight management with Kolors Luxe before arranging your visit to India. Discuss consultation availability, treatment suitability and travel requirements with our coordination team before booking.</p><a className="button outline dark-outline" href="https://wa.me/919701501188" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><div className="le-contacts"><a href="tel:+919701501188">{phone}</a><a href={`mailto:${email}`}>{email}</a></div><a className="text-link" href="https://kolorsluxe.com/#booking">Book international consultation ↗</a></div><form className="consult-form" onSubmit={submit}><div className="form-grid"><label>Full name<input name="Full name" autoComplete="name" placeholder="Full name" required/></label><label>Country of residence<input name="Country of residence" autoComplete="country-name" placeholder="Country of residence" required/></label><label>WhatsApp number<input type="tel" name="WhatsApp number" autoComplete="tel" placeholder="+ country code" required/></label><label>Email<input type="email" name="Email" autoComplete="email" placeholder="Email" required/></label><label>Treatment interest<select name="Treatment interest" required defaultValue=""><option value="" disabled>Select treatment</option><option>Hair Restoration</option><option>Skin Treatments</option><option>Weight Management &amp; Body Contouring</option></select></label><label>Travel timeline<select name="Travel timeline" defaultValue="" required><option value="" disabled>Select timeline</option><option>Within 1 month</option><option>1–3 months</option><option>3–6 months</option><option>Not yet decided</option></select></label></div><div className="form-end"><div><p>Please leave medical details out of this form.</p><p>Your details will be opened in WhatsApp; review and send the message there.</p><a href="https://kolorsluxe.com/">Website &amp; legal information</a></div><button className="button" type="submit">Request consultation ↗</button></div></form></div></section>
-      <footer className="le-footer">
+export default function Footer() {
+  return (
+    <div id="contact" className="luxe-end">
+      <section className="consultation consultation-centered" aria-labelledby="le-heading">
+        <div className="consult-centered-inner">
+          <div className="eyebrow">Plan your visit</div>
+          <h2 id="le-heading">Discuss Your Treatment <em>Before You Travel</em></h2>
+          <p className="consult-description">
+            Explore hair restoration, skin treatments and weight management with Kolors Luxe before arranging your visit to India. Discuss consultation availability, treatment suitability and travel requirements with our coordination team before booking.
+          </p>
+          <a className="consult-book" href="https://kolorsluxe.com/#booking">
+            <Icon name="calendar" />
+            <span>Book international consultation</span>
+            <Icon name="arrow" />
+          </a>
+          <div className="le-contacts">
+            <a href="tel:+919701501188"><Icon name="phone" /><span>{phone}</span></a>
+            <a href={`mailto:${email}`}><Icon name="mail" /><span>{email}</span></a>
+          </div>
+        </div>
+      </section>
+      <footer className="le-footer luxe-footer-refined" aria-label="Kolors Luxe footer">
 
         <div className="le-grid">
 
@@ -209,7 +229,18 @@ export default function Footer(){
               href="#home"
               aria-label="Kolors Luxe home"
             >
-              <img className="brand-logo" src="/assets/option4-logo.png" alt="Kolors Luxe"/>
+              <video
+                className="brand-logo logo-video"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                poster="/assets/option4-logo.png"
+                aria-hidden="true"
+              >
+                <source src="/assets/02ee8a073cbf.webm" type="video/webm" />
+              </video>
             </a>
 
             <p>
@@ -218,6 +249,8 @@ export default function Footer(){
               coordination for international and NRI
               patients.
             </p>
+
+            <h3 className="le-social-heading">Connect with us</h3>
 
             {/* Social Media Icons */}
 
@@ -314,13 +347,9 @@ export default function Footer(){
               FAQs
             </a>
 
-          </div>
-
-          {/* COLUMN 5 — STAY IN TOUCH */}
-
-          <div className="le-column le-stay">
-
-            <h3>Stay in touch</h3>
+            {/* Stay in touch — grouped with contact information */}
+            <div className="le-stay">
+            <h4>Stay in touch</h4>
 
             <p>
               Connect with our care team for treatment
@@ -335,7 +364,7 @@ export default function Footer(){
 
               <Icon name="arrow" />
             </a>
-
+            </div>
           </div>
 
         </div>

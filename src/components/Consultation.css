@@ -1,0 +1,131 @@
+/* Kolors Luxe — centered consultation CTA only */
+#contact .consultation.consultation-centered {
+  padding: clamp(48px, 5.5vw, 84px) 0;
+  background: var(--sage, #dce1d2);
+  color: var(--teal, #073536);
+  text-align: center;
+}
+
+#contact .consultation-centered .consult-centered-inner {
+  width: min(92%, 1050px);
+  margin-inline: auto;
+  min-width: 0;
+}
+
+#contact .consultation-centered .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0 0 18px;
+  color: var(--teal, #073536);
+  font-size: 12px;
+  letter-spacing: .18em;
+  font-weight: 700;
+}
+
+#contact .consultation-centered .eyebrow::before,
+#contact .consultation-centered .eyebrow::after {
+  content: "";
+  width: clamp(24px, 4vw, 52px);
+  height: 1px;
+  background: #9d8b63;
+}
+
+#contact .consultation-centered h2 {
+  margin: 0;
+  font-size: clamp(32px, 3.5vw, 54px);
+  line-height: 1.16;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  color: var(--teal, #073536);
+}
+
+#contact .consultation-centered h2 em {
+  color: inherit;
+}
+
+#contact .consultation-centered .consult-description {
+  max-width: 900px;
+  margin: 16px auto 0;
+  color: var(--muted, #4a5752);
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.65;
+}
+
+#contact .consultation-centered .consult-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 100%;
+  margin: 27px auto 0;
+  padding: 15px 26px;
+  min-height: 52px;
+  border: 1px solid var(--teal, #073536);
+  border-radius: 50px;
+  background: var(--teal, #073536);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background .25s ease, transform .25s ease;
+}
+
+#contact .consultation-centered .consult-book:hover {
+  background: #205556;
+  transform: translateY(-2px);
+}
+
+#contact .consultation-centered .consult-book svg,
+#contact .consultation-centered .le-contacts svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+#contact .consultation-centered .le-contacts {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 30px;
+  margin: 24px 0 0;
+}
+
+#contact .consultation-centered .le-contacts a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: var(--teal, #073536);
+  font-size: 15px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#contact .consultation-centered .le-contacts a span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  #contact .consultation.consultation-centered { padding: 44px 0; }
+  #contact .consultation-centered .consult-centered-inner { width: 90%; }
+  #contact .consultation-centered .eyebrow { font-size: 11px; gap: 12px; margin-bottom: 15px; }
+  #contact .consultation-centered h2 { font-size: clamp(29px, 7vw, 38px); }
+  #contact .consultation-centered .consult-description { font-size: 14px; line-height: 1.65; }
+  #contact .consultation-centered .consult-book { font-size: 14px; padding: 13px 18px; margin-top: 23px; gap: 8px; }
+  #contact .consultation-centered .le-contacts { margin-top: 22px; gap: 12px; flex-direction: column; }
+  #contact .consultation-centered .le-contacts a { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #contact .consultation-centered .consult-book { transition: none; }
+  #contact .consultation-centered .consult-book:hover { transform: none; }
+}
