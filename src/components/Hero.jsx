@@ -72,7 +72,7 @@ export default function Hero() {
 
               <a className="button outline hero-watch" href="#stories">
                 <HeroIcon name="play" />
-                <span>Watch Our Story</span>
+                <span>Client Testimonials</span>
               </a>
             </div>
           </div>

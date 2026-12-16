@@ -113,17 +113,17 @@ const navigation = [
         icon: "home",
     },
     {
-        label: "Kolors Body Glow",
+        label: "Hair Restoration",
         href: "#weight-management",
         icon: "body",
     },
     {
-        label: "Kolors Glow Hub",
+        label: "Non-Invasive Weight Loss",
         href: "#skin-treatments",
         icon: "skin",
     },
     {
-        label: "Kolors Hair Care",
+        label: "Skin Treatments",
         href: "#hair-restoration",
         icon: "hair",
     },
